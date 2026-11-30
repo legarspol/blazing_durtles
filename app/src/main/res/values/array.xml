@@ -197,9 +197,9 @@
     </string-array>
 
     <string-array name="themes">
-        <item>Wanikani</item>
-        <item>Wanikani Dark</item>
-        <item>Wanikani Black</item>
+        <item>Classic</item>
+        <item>Classic Dark</item>
+        <item>Classic Black</item>
         <item>Breeze</item>
         <item>Black</item>
         <item>Nord</item>

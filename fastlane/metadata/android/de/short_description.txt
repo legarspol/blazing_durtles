@@ -1,1 +1,1 @@
-Client für WaniKani mit erweiterten Funktionen und Offline-Bewertungen
+Inoffizielle Drittanbieter-App für WaniKani, mit Offline-Bewertungen und mehr

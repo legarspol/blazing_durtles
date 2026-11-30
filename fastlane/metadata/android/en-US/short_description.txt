@@ -1,1 +1,1 @@
-A client for WaniKani, with advanced features built in and offline reviews!
+Unofficial third-party app for WaniKani, with offline reviews and power tools

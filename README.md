@@ -1,7 +1,7 @@
 # Blazing Durtles
 ![feature graphic 500px.png](resources/feature%20graphic%20500px.png)
 
-Blazing Durtles is an Android app for WaniKani, forked from the existing codebase of Smouldering Durtles.
+Blazing Durtles is an unofficial, third-party Android app for WaniKani users. It is not an official WaniKani app and is not made, supported or endorsed by Tofugu. It is forked from the existing codebase of Smouldering Durtles.
 
 The following is the original information regarding licencing and sharing:
 
