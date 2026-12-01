@@ -25,11 +25,11 @@ android {
 
     defaultConfig {
         applicationId = "com.blazingdurtles.android"
-        // Firebase (BOM 33+) requires API 23; every Firebase SDK declares minSdk 23.
-        minSdk = 23
+        // Firebase (BOM 33+) requires API 23 at least; raised to 24 by decision.
+        minSdk = 24
         targetSdk = 37
-        versionCode = 86
-        versionName = "1.2.5"
+        versionCode = 87
+        versionName = "1.2.6"
         vectorDrawables.useSupportLibrary = true
         vectorDrawables.generatedDensities()
 
