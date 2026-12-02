@@ -291,8 +291,8 @@ public final class PreferencesFragment extends PreferenceFragmentCompat {
         setVisibility("advanced_review_settings", GlobalSettings.getAdvancedEnabled());
         setVisibility("advanced_self_study_settings", GlobalSettings.getAdvancedEnabled());
         setVisibility("advanced_other_settings", GlobalSettings.getAdvancedEnabled());
-        setVisibility("ime_hint_reading", Build.VERSION.SDK_INT >= Build.VERSION_CODES.N);
-        setVisibility("ime_hint_meaning", Build.VERSION.SDK_INT >= Build.VERSION_CODES.N);
+        setVisibility("ime_hint_reading", true);
+        setVisibility("ime_hint_meaning", true);
         setVisibility("web_password", true);
 
         setSummaryHtml("api_key_help", API_KEY_PERMISSION_NOTICE);
