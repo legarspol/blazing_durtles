@@ -16,19 +16,11 @@
 
 package com.smouldering_durtles.wk;
 
-import android.annotation.TargetApi;
 import android.app.Application;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.net.Network;
-import android.os.Build;
-
-import androidx.core.content.ContextCompat;
-import androidx.core.net.ConnectivityManagerCompat;
 
 import com.smouldering_durtles.wk.components.EncryptedPreferenceDataStore;
 import com.smouldering_durtles.wk.db.AppDatabase;
@@ -139,33 +131,7 @@ public class WkApplication extends Application {
         LiveTaskCounts.getInstance().observeForever(t -> safe(() -> LiveAudioDownloadStatus.getInstance().ping()));
     }
 
-    @SuppressWarnings({"deprecation", "RedundantSuppression"})
-    private void registerNetworkStateChangeListenerPre24() {
-        final @Nullable ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (connectivityManager == null) {
-            return;
-        }
-
-        final IntentFilter filter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
-        ContextCompat.registerReceiver(this, new BroadcastReceiver() {
-            @Override
-            public void onReceive(final Context context, final Intent intent) {
-                safe(() -> {
-                    final @Nullable android.net.NetworkInfo networkInfo = connectivityManager.getActiveNetworkInfo();
-                    if (networkInfo != null && networkInfo.isConnected()) {
-                        onlineStatus = ConnectivityManagerCompat.isActiveNetworkMetered(connectivityManager) ? METERED : UNMETERED;
-                    }
-                    else {
-                        onlineStatus = NO_CONNECTION;
-                    }
-                    JobRunnerService.schedule(NetworkStateChangedJob.class, onlineStatus.name());
-                });
-            }
-        }, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
-    }
-
-    @TargetApi(24)
-    private void registerNetworkStateChangeListenerPost24() {
+    private void registerNetworkStateChangeListener() {
         final @Nullable ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         if (connectivityManager == null) {
             return;
@@ -195,12 +161,7 @@ public class WkApplication extends Application {
         Diagnostics.applyConsentState();
         new Task().execute();
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            registerNetworkStateChangeListenerPost24();
-        }
-        else {
-            registerNetworkStateChangeListenerPre24();
-        }
+        registerNetworkStateChangeListener();
     }
 
     @Override
