@@ -14,9 +14,6 @@ name: Release to Play (internal)
 #   GOOGLE_SERVICES_JSON        the real app/google-services.json from the Firebase console.
 #                               Required: a release built against the committed placeholder
 #                               runs fine but silently sends no Crashlytics or Analytics data.
-# Optional repository variable:
-#   PLAY_RELEASE_STATUS         `completed` (default). Set to `draft` while the app has never
-#                               been published on Play -- the API rejects other statuses then.
 
 on:
   workflow_run:
@@ -107,7 +104,7 @@ jobs:
           packageName: com.blazingdurtles.android
           releaseFiles: app/build/outputs/bundle/release/app-release.aab
           track: internal
-          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          status: completed
 
       - name: Keep the bundle
         uses: actions/upload-artifact@v4
