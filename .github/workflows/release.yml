@@ -94,7 +94,9 @@ jobs:
           ./gradlew :app:bundleRelease -PversionCode="$version_code" --stacktrace
 
       - name: Upload to Play internal testing
-        uses: r0adkll/upload-google-play@v1
+        # Third-party action holding the Play service-account key: pinned to a commit, not a
+        # movable tag, so an upstream change cannot alter what runs with that key.
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.blazingdurtles.android
