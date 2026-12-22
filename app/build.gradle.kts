@@ -31,7 +31,9 @@ android {
         // CI's Play upload (.github/workflows/release.yml) passes -PversionCode so every upload
         // is unique and increasing; local builds keep the checked-in value.
         versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 86
-        versionName = "1.2.5"
+        // The same upload passes -PbuildNumber (its run number) so each build is identifiable
+        // on-device, e.g. "1.2.5+42". "+", not a space: VERSION_NAME goes into User-Agent headers.
+        versionName = "1.2.5" + (providers.gradleProperty("buildNumber").orNull?.let { "+$it" } ?: "")
         vectorDrawables.useSupportLibrary = true
         vectorDrawables.generatedDensities()
 

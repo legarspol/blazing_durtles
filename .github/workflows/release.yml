@@ -84,7 +84,8 @@ jobs:
           fi
 
       # Play rejects a versionCode it has seen before, so derive a strictly increasing one
-      # from this workflow's run number, offset well past the checked-in 86.
+      # from this workflow's run number, offset well past the checked-in 86. The run number
+      # also goes on the versionName (1.2.5 -> 1.2.5+42) so testers can tell builds apart.
       - name: Build release bundle
         env:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
@@ -93,7 +94,8 @@ jobs:
         run: |
           version_code=$((1000 + GITHUB_RUN_NUMBER))
           echo "versionCode=$version_code"
-          ./gradlew :app:bundleRelease -PversionCode="$version_code" --stacktrace
+          ./gradlew :app:bundleRelease -PversionCode="$version_code" \
+            -PbuildNumber="$GITHUB_RUN_NUMBER" --stacktrace
 
       - name: Upload to Play internal testing
         # Third-party action holding the Play service-account key: pinned to a commit, not a
