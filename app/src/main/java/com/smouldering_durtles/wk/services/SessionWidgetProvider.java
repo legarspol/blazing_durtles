@@ -30,7 +30,6 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.widget.RemoteViews;
@@ -82,10 +81,7 @@ public final class SessionWidgetProvider extends AppWidgetProvider {
         final AppWidgetManager manager = AppWidgetManager.getInstance(context);
         final ComponentName name = new ComponentName(context, SessionWidgetProvider.class);
         final Intent intent = new Intent(context, MainActivity.class);
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            flags |= PendingIntent.FLAG_IMMUTABLE;
-        }
+        final int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         final PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, flags);
 
         final long upcoming = ctx.getUpcomingAvailableAt();

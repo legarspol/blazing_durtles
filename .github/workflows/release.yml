@@ -84,8 +84,9 @@ jobs:
           fi
 
       # Play rejects a versionCode it has seen before, so derive a strictly increasing one
-      # from this workflow's run number, offset well past the checked-in 86. The run number
-      # also goes on the versionName (1.2.5 -> 1.2.5+42) so testers can tell builds apart.
+      # from this workflow's run number, offset well past the checked-in versionCode. The
+      # run number also goes on the versionName (1.2.6 -> 1.2.6+42) so testers can tell
+      # builds apart.
       - name: Build release bundle
         env:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}

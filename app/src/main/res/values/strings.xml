@@ -1,7 +1,7 @@
 <resources>
     <string name="about_label">About Blazing Durtles</string>
     <string name="label">Blazing Durtles</string>
-    <string name="labelDebug">Blazing Durtles - Debug</string>
+    <string name="labelDebug">Debug - Blazing Durtles</string>
     <string name="uri_scheme">blazingdurtles</string>
     <string name="subject_info_uri">blazingdurtles://subject-info</string>
 </resources>

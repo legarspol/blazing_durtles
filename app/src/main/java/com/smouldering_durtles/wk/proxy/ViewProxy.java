@@ -20,7 +20,6 @@ import android.animation.Animator;
 import android.app.Activity;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.LocaleList;
 import android.text.TextWatcher;
 import android.view.View;
@@ -580,14 +579,14 @@ public final class ViewProxy {
 
     public void setImeHintLocales(final Locale locale) {
         final @Nullable View delegate = getDelegate();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && delegate instanceof TextView) {
+        if (delegate instanceof TextView) {
             ((TextView) delegate).setImeHintLocales(new LocaleList(locale));
         }
     }
 
     public void setImeHintLocales() {
         final @Nullable View delegate = getDelegate();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && delegate instanceof TextView) {
+        if (delegate instanceof TextView) {
             ((TextView) delegate).setImeHintLocales(null);
         }
     }

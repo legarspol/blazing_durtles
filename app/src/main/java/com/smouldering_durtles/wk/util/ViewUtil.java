@@ -17,7 +17,6 @@
 package com.smouldering_durtles.wk.util;
 
 import android.graphics.Paint;
-import android.os.Build;
 import android.os.LocaleList;
 import android.view.View;
 import android.widget.TextView;
@@ -57,29 +56,21 @@ public final class ViewUtil {
     }
 
     /**
-     * Set the locale for a textview to Japanese if the Android version is Jelly Bean or newer.
+     * Set the locale for a textview to Japanese.
      *
      * @param view the view to set the locale on
      */
     public static void setJapaneseLocale(final TextView view) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            view.setTextLocales(new LocaleList(Locale.JAPAN, Locale.ROOT));
-        } else {
-            view.setTextLocale(Locale.JAPAN);
-        }
+        view.setTextLocales(new LocaleList(Locale.JAPAN, Locale.ROOT));
     }
 
     /**
-     * Set the locale for a paint to Japanese if the Android version is Jelly Bean or newer.
+     * Set the locale for a paint to Japanese.
      *
      * @param paint the paint to set the locale on
      */
     public static void setJapaneseLocale(final Paint paint) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            paint.setTextLocales(new LocaleList(Locale.JAPAN, Locale.ROOT));
-        } else {
-            paint.setTextLocale(Locale.JAPAN);
-        }
+        paint.setTextLocales(new LocaleList(Locale.JAPAN, Locale.ROOT));
     }
 
     /**

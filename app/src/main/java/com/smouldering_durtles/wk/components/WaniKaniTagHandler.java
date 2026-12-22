@@ -21,7 +21,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.LocaleList;
 import android.text.Editable;
 import android.text.Html;
@@ -61,20 +60,12 @@ public final class WaniKaniTagHandler implements Html.TagHandler {
         if (!(output instanceof SpannableStringBuilder)) {
             return;
         }
-        if (tag.equalsIgnoreCase("ja") && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        if (tag.equalsIgnoreCase("ja")) {
             if (opening) {
                 start(output, new Ja());
             }
             else {
                 end(output, Ja.class, new LocaleSpan(new LocaleList(Locale.JAPAN, Locale.ROOT)));
-            }
-        }
-        else if (tag.equalsIgnoreCase("ja")) {
-            if (opening) {
-                start(output, new Ja());
-            }
-            else {
-                end(output, Ja.class, new LocaleSpan(Locale.JAPAN));
             }
         }
         else if (tag.equalsIgnoreCase("kan") || tag.equalsIgnoreCase("kanji")) {

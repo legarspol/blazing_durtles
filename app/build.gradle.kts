@@ -25,15 +25,15 @@ android {
 
     defaultConfig {
         applicationId = "com.blazingdurtles.android"
-        // Firebase (BOM 33+) requires API 23; every Firebase SDK declares minSdk 23.
-        minSdk = 23
+        // Firebase (BOM 33+) requires API 23 at least; raised to 24 by decision.
+        minSdk = 24
         targetSdk = 37
         // CI's Play upload (.github/workflows/release.yml) passes -PversionCode so every upload
         // is unique and increasing; local builds keep the checked-in value.
-        versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 86
+        versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 87
         // The same upload passes -PbuildNumber (its run number) so each build is identifiable
-        // on-device, e.g. "1.2.5+42". "+", not a space: VERSION_NAME goes into User-Agent headers.
-        versionName = "1.2.5" + (providers.gradleProperty("buildNumber").orNull?.let { "+$it" } ?: "")
+        // on-device, e.g. "1.2.6+42". "+", not a space: VERSION_NAME goes into User-Agent headers.
+        versionName = "1.2.6" + (providers.gradleProperty("buildNumber").orNull?.let { "+$it" } ?: "")
         vectorDrawables.useSupportLibrary = true
         vectorDrawables.generatedDensities()
 
@@ -163,6 +163,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.kotlinx.serialization.json)
