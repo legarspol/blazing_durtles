@@ -28,17 +28,35 @@ android {
         // Firebase (BOM 33+) requires API 23 at least; raised to 24 by decision.
         minSdk = 24
         targetSdk = 37
-        versionCode = 87
-        versionName = "1.2.6"
+        // CI's Play upload (.github/workflows/release.yml) passes -PversionCode so every upload
+        // is unique and increasing; local builds keep the checked-in value.
+        versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: 87
+        // The same upload passes -PbuildNumber (its run number) so each build is identifiable
+        // on-device, e.g. "1.2.6+42". "+", not a space: VERSION_NAME goes into User-Agent headers.
+        versionName = "1.2.6" + (providers.gradleProperty("buildNumber").orNull?.let { "+$it" } ?: "")
         vectorDrawables.useSupportLibrary = true
         vectorDrawables.generatedDensities()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testApplicationId = "com.blazingdurtles.android.test"
     }
+    signingConfigs {
+        // Upload-key signing for CI's Play upload (.github/workflows/release.yml). Without the
+        // env vars (any local build) no config is created and release builds stay unsigned.
+        val keystore = System.getenv("RELEASE_KEYSTORE_FILE")
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
             resValue("string", "fileprovider_authority", "com.blazingdurtles.android.fileprovider")
             resValue(
                 "string",
