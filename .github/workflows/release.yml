@@ -11,9 +11,9 @@ name: Release to Play (internal)
 #   RELEASE_KEY_PASSWORD        key password
 #   PLAY_SERVICE_ACCOUNT_JSON   JSON key of a Google Cloud service account that has been
 #                               granted "Release to testing tracks" on the app in Play Console
-# Optional repository secret:
-#   GOOGLE_SERVICES_JSON        real app/google-services.json; without it the release is built
-#                               against the committed Firebase placeholder (no Crashlytics data)
+#   GOOGLE_SERVICES_JSON        the real app/google-services.json from the Firebase console.
+#                               Required: a release built against the committed placeholder
+#                               runs fine but silently sends no Crashlytics or Analytics data.
 # Optional repository variable:
 #   PLAY_RELEASE_STATUS         `completed` (default). Set to `draft` while the app has never
 #                               been published on Play -- the API rejects other statuses then.
@@ -75,10 +75,15 @@ jobs:
           fi
           echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
           echo "RELEASE_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
-          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
-            echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
-          else
-            echo "::warning::GOOGLE_SERVICES_JSON not set; building against the Firebase placeholder."
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::GOOGLE_SERVICES_JSON secret is not set."
+            exit 1
+          fi
+          echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          # Catch the committed placeholder pasted in as the secret by mistake.
+          if grep -q 'blazing-durtles-placeholder' app/google-services.json; then
+            echo "::error::GOOGLE_SERVICES_JSON holds the Firebase placeholder, not the real config."
+            exit 1
           fi
 
       # Play rejects a versionCode it has seen before, so derive a strictly increasing one
