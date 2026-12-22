@@ -637,7 +637,6 @@ public final class GlobalSettings {
     public static void resetConfirmationsAndTutorials() {
         UiConfirmations.setUiConfirmAbandonSession(true);
         UiConfirmations.setUiConfirmWrapupSession(true);
-        Tutorials.setKeyboardHelpDismissed(false);
         Tutorials.setBrowseOverviewDismissed(false);
         Tutorials.setSearchResultDismissed(false);
         Tutorials.setStartSelfStudyDismissed(false);
@@ -3527,26 +3526,6 @@ public final class GlobalSettings {
     public static final class Tutorials {
         private Tutorials() {
             //
-        }
-
-        /**
-         * Dismiss the dashboard keyboard help popup.
-         *
-         * @return the value
-         */
-        public static boolean getKeyboardHelpDismissed() {
-            return prefs().getBoolean("keyboard_help_dismissed", false);
-        }
-
-        /**
-         * Dismiss the dashboard keyboard help popup.
-         *
-         * @param value the value
-         */
-        public static void setKeyboardHelpDismissed(final boolean value) {
-            final SharedPreferences.Editor editor = prefs().edit();
-            editor.putBoolean("keyboard_help_dismissed", value);
-            editor.apply();
         }
 
         /**

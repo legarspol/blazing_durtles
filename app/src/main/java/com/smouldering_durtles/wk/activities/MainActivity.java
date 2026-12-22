@@ -85,7 +85,6 @@ import javax.annotation.Nullable;
 public final class MainActivity extends AbstractActivity {
     private final ViewProxy apiErrorView = new ViewProxy();
     private final ViewProxy apiKeyRejectedView = new ViewProxy();
-    private final ViewProxy keyboardHelpView = new ViewProxy();
     private @Nullable ActivityResultLauncher<String> notificationPermissionLauncher = null;
 
     /**
@@ -111,13 +110,10 @@ public final class MainActivity extends AbstractActivity {
 
         apiErrorView.setDelegate(this, R.id.apiErrorView);
         apiKeyRejectedView.setDelegate(this, R.id.apiKeyRejectedView);
-        keyboardHelpView.setDelegate(this, R.id.keyboardHelpView);
 
         final ViewProxy retryApiErrorButton1 = new ViewProxy(this, R.id.retryApiErrorButton1);
         final ViewProxy retryApiErrorButton2 = new ViewProxy(this, R.id.retryApiErrorButton2);
         final ViewProxy goToSettingsButton = new ViewProxy(this, R.id.goToSettingsButton);
-        final ViewProxy viewKeyboardHelpButton = new ViewProxy(this, R.id.viewKeyboardHelpButton);
-        final ViewProxy dismissKeyboardHelpButton = new ViewProxy(this, R.id.dismissKeyboardHelpButton);
         final ViewProxy startLessonsButton = new ViewProxy(this, R.id.startLessonsButton);
         final ViewProxy startReviewsButton = new ViewProxy(this, R.id.startReviewsButton);
         final ViewProxy resumeButton = new ViewProxy(this, R.id.resumeButton);
@@ -125,8 +121,6 @@ public final class MainActivity extends AbstractActivity {
         retryApiErrorButton1.setOnClickListener(v -> retryApiError());
         retryApiErrorButton2.setOnClickListener(v -> retryApiError());
         goToSettingsButton.setOnClickListener(v -> goToSettings());
-        viewKeyboardHelpButton.setOnClickListener(v -> viewKeyboardHelp());
-        dismissKeyboardHelpButton.setOnClickListener(v -> dismissKeyboardHelp());
         startLessonsButton.setOnClickListener(v -> startLessonSession());
         startReviewsButton.setOnClickListener(v -> startReviewSession());
         resumeButton.setOnClickListener(v -> resumeSession());
@@ -282,8 +276,6 @@ public final class MainActivity extends AbstractActivity {
             LiveAlertContext.getInstance().forceUpdate();
         });
 
-        keyboardHelpView.setVisibility(!GlobalSettings.Tutorials.getKeyboardHelpDismissed());
-
         collapseSearchBox();
     }
 
@@ -326,23 +318,6 @@ public final class MainActivity extends AbstractActivity {
      */
     private void goToSettings() {
         safe(() -> goToPreferencesActivity("api_settings"));
-    }
-
-    /**
-     * Handler for the keyboard help button.
-     */
-    private void viewKeyboardHelp() {
-        safe(() -> goToActivity(KeyboardHelpActivity.class));
-    }
-
-    /**
-     * Handler for dismissing the keyboard help view.
-     */
-    private void dismissKeyboardHelp() {
-        safe(() -> {
-            GlobalSettings.Tutorials.setKeyboardHelpDismissed(true);
-            keyboardHelpView.setVisibility(false);
-        });
     }
 
     /**

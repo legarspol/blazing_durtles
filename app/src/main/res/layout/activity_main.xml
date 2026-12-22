@@ -121,53 +121,6 @@
 
     </LinearLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/keyboardHelpView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginRight="8dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/rounded_corners">
-
-        <TextView
-            android:id="@+id/keyboardHelpLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginLeft="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginRight="8dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:text="Please take a moment to review some hints for your keyboard settings"
-            style="@style/WK.TextView.CustomToast"/>
-
-        <Button
-            android:id="@+id/viewKeyboardHelpButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/keyboardHelpLabel"
-            android:text="View"
-            style="@style/WK.Button.Borderless.CustomToast"/>
-
-        <Button
-            android:id="@+id/dismissKeyboardHelpButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/keyboardHelpLabel"
-            android:text="Dismiss"
-            style="@style/WK.Button.Borderless.CustomToast"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
     <!--
         The first-run sync screen, in place of the FirstTimeSetupView banner it replaces. It takes
         wrap_content rather than a weight because the NestedScrollView below already claims
