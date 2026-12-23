@@ -64,7 +64,7 @@ com/smouldering_durtles/wk/
 | Coordinator | `data` | Orchestration across repositories or the API |
 | ViewModel | `feature/*` | `StateFlow` screen state; no SQL, HTTP or mapping |
 
-No `*Service` names (that means `android.app.Service` here). No use case layer unless an operation really orchestrates. Domain interfaces only when domain reads them, shaped by the caller.
+No use case classes unless an operation really orchestrates several repositories. Domain interfaces only when domain reads them, shaped by the caller.
 
 ## Room schema
 
