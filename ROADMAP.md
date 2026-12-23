@@ -7,11 +7,9 @@ Rules for agents:
 3. A milestone is done only when its check script passes, not when it feels finished.
 4. Only Pol edits this file's milestone list.
 
-Already done before this roadmap: Kotlin, KSP, Hilt, Compose, Ktor, DataStore, coroutines, Crashlytics and Analytics are set up; dead code, Room migrations and Glide are gone; Room is ported to Kotlin with KSP (schema v70); onboarding is rebuilt in Android Compose.
+Already done: Kotlin, KSP, Hilt, Compose, coroutines, Crashlytics and Analytics in use; Ktor and DataStore added but barely used; dead code, Room migrations and Glide removed; Room in Kotlin (schema v70); onboarding in Android Compose.
 
 ## 1. Safety net (in progress)
-
-Goal: prove how the app behaves today, before changing more.
 
 Done when `scripts/check.sh safety` passes, which means:
 

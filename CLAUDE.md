@@ -17,6 +17,6 @@ WaniKani client, migrating from legacy Java Android to a Compose Multiplatform a
 
 ## Done means
 
-1. `./gradlew assembleDebug test` is green, including CI's Room schema check.
+1. CI is green (`./gradlew assembleDebug test` and the Room schema check).
 2. Anything with runtime surface was run on an emulator, and the review and lesson flows still work.
 3. The PR description is three lines: what changed, why, and how it was verified.
