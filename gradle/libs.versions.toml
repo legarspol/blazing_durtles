@@ -1,7 +1,6 @@
 # Gradle Version Catalog — single source of truth for dependency & plugin versions.
 # Auto-detected by Gradle from gradle/libs.versions.toml; referenced as libs.* in build files.
-# See docs/GRADLE_REVIEW.md for the per-dependency disposition (keep / bump / remove) that
-# tracks the migration plan — this file only records *current* pins, verbatim.
+# This file only records *current* pins, verbatim.
 
 [versions]
 # Build toolchain
