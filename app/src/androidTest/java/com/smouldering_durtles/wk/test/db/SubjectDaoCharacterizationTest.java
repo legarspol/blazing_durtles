@@ -30,7 +30,7 @@ import static org.junit.Assert.assertTrue;
  * {@code db/} is ported to Kotlin + KSP (#55). Companion to {@link DaoCharacterizationTest}.
  *
  * <p>Rows are inserted with raw SQL rather than through the entity. The {@code subject} table has 61
- * columns and its entity is the 138-method god-object that is due for
+ * columns and its entity is the 138-method god-object that {@code AUDIT.md} §7 marks for
  * decomposition, so building instances through setters would make these tests hostage to that
  * refactor. Raw inserts pin what the <i>queries</i> do, which is exactly what the port must
  * preserve, and keep passing when the entity is eventually split.</p>

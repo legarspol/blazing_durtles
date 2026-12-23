@@ -36,7 +36,7 @@ import java.util.regex.Pattern
  * Data class for the subject table that encapsulates the entity data more cleanly than the raw entity does.
  *
  * Deliberately kept as `getX()` functions rather than Kotlin properties: this is a 1:1 port, and
- * this class is due for decomposition, so the accessor shapes are left alone until
+ * `AUDIT.md` §7 has this class down for decomposition, so the accessor shapes are left alone until
  * that happens. The three interface members from [PronunciationAudioOwner] are the exception —
  * they have to be properties to override it, and compile to the same `getId()`/`getLevel()`/
  * `getParsedPronunciationAudios()` that Java callers already use.
