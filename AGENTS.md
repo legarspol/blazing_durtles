@@ -15,6 +15,7 @@ WaniKani client, migrating from legacy Java Android to a Compose Multiplatform a
 9. **Port by responsibility,** not 1:1. For a large legacy class, the first issue analyses it and proposes the split; the split issues come after. Don't copy Java interop shims (`@JvmField`, `@get:JvmName`); delete them with their last Java caller.
 10. **Hands off:** `.github/`, lint and Detekt config, `scripts/check.sh` (after the issue that creates it) and the milestone list in `ROADMAP.md`. If one of them blocks you, say so in the issue.
 11. **Room schema** changes in `app/schemas/` are explained in the PR.
+12. **Comments:** when porting, carry over comments that explain why or document WaniKani API behaviour. Don't add comments that restate the code.
 
 ## Done means
 
