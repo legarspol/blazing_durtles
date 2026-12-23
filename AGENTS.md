@@ -4,7 +4,7 @@ WaniKani client, migrating from legacy Java Android to a Compose Multiplatform a
 
 ## Rules
 
-1. **Small PRs.** Change only what the issue needs: no drive by fixes, renames or reformatting. If the work grows past a reviewable size, stop, open smaller issues, and list them on the original.
+1. **Small PRs.** Change only what the issue needs: no drive by fixes, renames or reformatting. If the work grows past a reviewable size, stop and say on the issue what a smaller first piece could be.
 2. **Tests first.** Characterization tests lock current behaviour before code changes. Behaviour stays at parity unless the issue says otherwise.
 3. **Stack and layers** follow `docs/ARCHITECTURE.md`. No new library without an issue that decides it.
 4. **Shared code** goes in `commonMain` of `:shared` once it exists; Android only code goes in `androidMain` behind an interface. Nothing new goes in the legacy Java.
