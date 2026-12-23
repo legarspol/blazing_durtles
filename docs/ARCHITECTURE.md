@@ -19,20 +19,23 @@ A Compose Multiplatform (CMP) app, migrated incrementally from the legacy Java a
 
 `commonMain` cannot see Android or `androidMain`, so shared code stays platform free by construction. Platform features sit behind `commonMain` interfaces (`CrashReporter` → `FirebaseCrashReporter`). `:app` is separate because the AGP 9 KMP library plugin cannot build an app.
 
-Code is sliced by feature first, then by layer:
+Shared layers, with screens sliced by feature:
 
 ```
 com/smouldering_durtles/wk/
-  review/        domain/  data/  ui/
-  onboarding/    domain/  data/  ui/
-  common/        database, API client, theme, shared UI pieces
+  domain/        subjects, assignments, SRS, grading, session: pure logic
+  data/          API client, DTOs, Room, DataStore, repositories, sync
+  feature/       onboarding/, review/, lessons/, dashboard/, search/, settings/
+                 screens and ViewModels
+  designsystem/  theme, shared components
   platform/      widget, notifications, WorkManager
   di/            Metro graph
 ```
 
-1. A feature's `domain` never imports `data`, `ui`, Room or Ktor, so business logic is testable without a database, network or emulator.
-2. Features use each other only through their `domain` types.
-3. One host Activity holds a nav graph; screens are destinations, not Activities.
+1. The app has one domain model and one API, so `domain` and `data` are shared, not per feature.
+2. `domain` imports nothing from the other packages, so business logic is testable without a database, network or emulator.
+3. Features use `domain` and `data` repositories and never import each other. A feature gets its own logic folder only if it really has logic of its own.
+4. One host Activity holds a nav graph; screens are destinations, not Activities.
 
 ## Stack
 
@@ -59,7 +62,7 @@ com/smouldering_durtles/wk/
 | `*Settings` | `data` | One feature's slice of `GlobalSettings`, over DataStore |
 | Domain class | `domain` | Pure logic and models, no I/O; the default home for logic |
 | Coordinator | `data` | Orchestration across repositories or the API |
-| ViewModel | `ui` | `StateFlow` screen state; no SQL, HTTP or mapping |
+| ViewModel | `feature/*` | `StateFlow` screen state; no SQL, HTTP or mapping |
 
 No `*Service` names (that means `android.app.Service` here). No use case layer unless an operation really orchestrates. Domain interfaces only when domain reads them, shaped by the caller.
 
