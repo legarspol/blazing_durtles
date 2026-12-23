@@ -1,6 +1,6 @@
 # Blazing Durtles
 
-WaniKani client, migrating from legacy Java Android to a Compose Multiplatform app. Read `ROADMAP.md` for what to work on and `docs/ARCHITECTURE.md` for the decisions. `docs/AUDIT.md` maps the legacy code.
+WaniKani client, migrating from legacy Java Android to a Compose Multiplatform app. Read `ROADMAP.md` for what to work on and `docs/ARCHITECTURE.md` for the decisions.
 
 ## Rules
 
@@ -12,7 +12,7 @@ WaniKani client, migrating from legacy Java Android to a Compose Multiplatform a
 6. **Coroutines** come from injected scopes and dispatchers, never `GlobalScope`, `runBlocking` or `Dispatchers.*`.
 7. **Strings** live in typed Kotlin objects. **Versions** live only in `gradle/libs.versions.toml`.
 8. **Risky paths:** answer grading (`FuzzyMatching`), scheduling (`SrsSystem`, `TimeLine`) and `Session` fail silently, so they need before and after parity tests whenever touched.
-9. **Port by responsibility,** not 1:1: split a legacy class into its pieces, one issue each. Don't copy Java interop shims (`@JvmField`, `@get:JvmName`); delete them with their last Java caller.
+9. **Port by responsibility,** not 1:1. For a large legacy class, the first issue analyses it and proposes the split; the split issues come after. Don't copy Java interop shims (`@JvmField`, `@get:JvmName`); delete them with their last Java caller.
 10. **Hands off:** `.github/`, lint and Detekt config, `scripts/check.sh` (after the issue that creates it) and the milestone list in `ROADMAP.md`. If one of them blocks you, say so in the issue.
 11. **Room schema** changes in `app/schemas/` are explained in the PR.
 
