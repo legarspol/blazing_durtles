@@ -68,9 +68,7 @@ No use case classes unless an operation really orchestrates several repositories
 
 ## Background work
 
-1. Initial sync: foreground WorkManager worker with progress notification.
-2. `BackgroundSyncWorker` (hourly), notifications, alarms and the widget stay Android code in `androidMain`.
-3. `JobRunnerService` and `ApiTaskService` become coroutines and WorkManager.
+Sync and other background logic live in shared `data`. Android scheduling (WorkManager, notifications, alarms, the widget) is a thin wrapper in `androidMain` that calls into it.
 
 ## Deferred
 
