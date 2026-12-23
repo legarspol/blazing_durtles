@@ -4,6 +4,8 @@ Decision-oriented audit for porting this app toward Kotlin Multiplatform. Every
 row is a disposition, not a description. Raw inventory was gathered by script;
 the reasoning below is derived from that output.
 
+> **Snapshot.** Written before the migration started, so counts, versions and test coverage are out of date (schema is now v70, JVM tests exist). Where this file and `docs/ARCHITECTURE.md` disagree, ARCHITECTURE wins.
+
 ## Baseline facts
 
 | Metric | Value |
@@ -22,7 +24,7 @@ shared code, so KEEP means "keep on the Android target"):
 
 - **KEEP** — remains Android-target code (`androidMain` or the `:app` UI module); do not move to shared.
 - **PORT** — mechanical Java→Kotlin translation into `commonMain`; logic preserved. Only appropriate for classes that already have a single responsibility.
-- **DECOMPOSE** — a god-class doing several jobs at once; the migration must *split it first*, then port the pieces. Porting it whole would launder a design smell into Kotlin. Enumerated in §8.
+- **DECOMPOSE** — a god-class doing several jobs at once; the migration must *split it first*, then port the pieces. Porting it whole would launder a design smell into Kotlin. Enumerated in §7.
 - **REWRITE** — moves to shared but must be redesigned against a KMP idiom (coroutines, `expect/actual`, Ktor, kotlinx.serialization).
 - **DELETE** — not migrated; replaced by new UI (Compose Multiplatform / platform-native) or dropped.
 
@@ -53,7 +55,7 @@ shared code, so KEEP means "keep on the Android target"):
 | `db/model` | 17 | 4,170 | 11/17 | 9 Room `@Entity` + row types (`Subject` 1,919) | **PORT** + **DECOMPOSE** | Small entities PORT. `Subject` (138 public methods) is a god-object — DECOMPOSE (§8) into a plain entity + domain types. |
 | `jobs` | 21 | 1,350 | 0/21 | Serial background jobs (19 `Job` subclasses) | **REWRITE** | No Android imports but coupled to `JobIntentService` + globals; redesign as coroutine work units. |
 | `tasks` | 20 | 2,344 | 1/20 | 18 `ApiTask` network subclasses | **REWRITE** | Network + retry/persist logic; rebuild on Ktor + coroutines. |
-| `services` | 8 | 1,428 | 7/8 | Services, workers, alarm receiver, widget | **KEEP** | Platform scheduling glue (`androidMain` + iOS equivalents via `expect/actual`). See §5. |
+| `services` | 8 | 1,428 | 7/8 | Services, workers, alarm receiver, widget | **KEEP** | Platform scheduling glue (`androidMain`, behind `commonMain` interfaces). See §5. |
 | `livedata` | 26 | 2,174 | 10/26 | Observable app-state holders | **REWRITE** | `LiveData` → `StateFlow`. Mechanical but 26 files; the data they hold is domain (PORT-adjacent). |
 | `util` | 25 | 7,392 | 12/25 | Mixed bag (async, matching, audio, text) | **SPLIT** | `FuzzyMatching`/`TextUtil`/`KanaUtil` PORT; `ObjectSupport` **DISSOLVE** (§7); `AsyncTask`/`AudioUtil`/`WebClient`/`FontStorageUtil` REWRITE; `ViewUtil` **DELETE** (§7). |
 | `adapter` (root) | 1 | 26 | 0/1 | marker/interface | **PORT** | Trivial. |
@@ -72,8 +74,8 @@ shared code, so KEEP means "keep on the Android target"):
 | Database | Room 2.6.1 (Java, 9 entities, 13 DAOs, v68) | `db/*` | **Room KMP (2.8.x + KSP)** | **Medium** | No library swap — same annotations, Java→Kotlin + `annotationProcessor`→KSP. No migrations to reproduce (fresh install). Was the "Hard" row; now de-risked. |
 | Async | custom `AsyncTask`, `Handler`/`Looper`, `JobIntentService` | see §3 | Kotlin coroutines + Flow | **Medium** | Idiom change, broadly mechanical once the job/task queues are redesigned. |
 | Reactive state | `LiveData` (androidx) | 42 files reference | `StateFlow` / `SharedFlow` | **Medium** | 26 `livedata/*` holders + observers across UI. |
-| Images | Glide 4.12 + glide-transformations | `SubjectCardBinder` (1) | Coil 3 (KMP) | **Easy** | Single binding site. |
-| Settings | SharedPreferences + androidx.preference | `GlobalSettings` + `components` | multiplatform-settings or DataStore | **Medium** | The values PORT; `androidx.preference` UI is DELETE. |
+| Images | Glide 4.12 + glide-transformations | `SubjectCardBinder` (1) | None (removed) | **Done** | Glide removed with the welcome GIF; no image library. |
+| Settings | SharedPreferences + androidx.preference | `GlobalSettings` + `components` | DataStore | **Medium** | The values PORT; `androidx.preference` UI is DELETE. |
 | Encrypted settings | androidx.security-crypto (`EncryptedPreferenceDataStore`) | `components` | Kept for now (see §8 and #62) | | androidx.security-crypto is deprecated; revisit when a maintained alternative exists. |
 | HTML parsing | jsoup 1.16.1 | `WebClient`, tag handler | Ktoml/Ksoup (Kotlin fork) | **Medium** | Tied to the scraping login flow. |
 | Animation | Lottie 5.0.3 | UI only | Compose Lottie (`compottie`) | **Easy** | UI-layer, deferred with UI rewrite. |
@@ -91,7 +93,7 @@ shared code, so KEEP means "keep on the Android target"):
 | `Handler` / `Looper` (main-thread posting, `postDelayed`) | 5 files | **REWRITE** → `Dispatchers.Main` / `delay`. |
 | `JobIntentService` (`JobRunnerService`) — serial in-memory job queue | `services/JobRunnerService` + 19 `jobs/*` | **REWRITE** → single-threaded coroutine dispatcher / `Channel`. Jobs are not persisted (survive-restart = no). |
 | `ApiTaskService` — background network task queue, DB-persisted | `services/ApiTaskService` + 18 `tasks/*` (via `TaskDefinition` entity) | **REWRITE** → coroutine worker draining a persisted queue. |
-| `WorkManager` (periodic) | `BackgroundSyncWorker`, `NotificationWorker`, `LiveWorkInfos` | **KEEP** (androidMain); `expect/actual` scheduler for other platforms. |
+| `WorkManager` (periodic) | `BackgroundSyncWorker`, `NotificationWorker`, `LiveWorkInfos` | **KEEP** (androidMain), as a thin wrapper over sync logic in shared `data`. |
 | `AlarmManager` + `SCHEDULE_EXACT_ALARM` | `BackgroundAlarmReceiver` | **KEEP** (androidMain). |
 | Locks / `synchronized` / `AtomicInteger` | 17 files reference `Lock`/`synchronized`, 1 `Atomic*` | **PORT** case-by-case; audit each for coroutine `Mutex` vs. remove. |
 | `RateLimiter` | `api/RateLimiter` | **PORT** — pure, no Android. |
@@ -129,11 +131,11 @@ Explicitly **unprotected** and high-consequence:
 |---|---|---|---|
 | Serial background jobs | `JobRunnerService` (`JobIntentService`) | `schedule(jobClass, data)` → intent enqueue | In-memory, non-persistent. → coroutine queue. |
 | Persisted API sync tasks | `ApiTaskService` + `TaskDefinition` entity | DB-backed queue | Survives restart via DB. → coroutine worker. |
-| Periodic background sync | `BackgroundSyncWorker` (WorkManager) | periodic | `androidMain`; `expect/actual` elsewhere. |
+| Periodic background sync | `BackgroundSyncWorker` (WorkManager) | periodic | `androidMain` wrapper; sync logic shared. |
 | Notifications | `NotificationWorker` + `NotificationCompat` | WorkManager + alarm | `POST_NOTIFICATIONS`; per-platform. |
 | Exact alarms | `BackgroundAlarmReceiver` | `AlarmManager` + `SCHEDULE_EXACT_ALARM` | Exact-alarm permission; Android-specific scheduling. |
 | Home-screen widget | `SessionWidgetProvider` (`AppWidgetProvider` + `RemoteViews`) | system widget updates | Android-only surface; no KMP analog — **KEEP as Android app feature**. |
-| Network-state reaction | `NetworkStateChangedJob` + `ACCESS_NETWORK_STATE` | connectivity change | `expect/actual` connectivity. |
+| Network-state reaction | `NetworkStateChangedJob` + `ACCESS_NETWORK_STATE` | connectivity change | Interface in `commonMain`, Android implementation in `androidMain`. |
 | Audio download/playback | `AudioUtil` (1,208 LOC), `DownloadAudioTask` | user/session | Media = per-platform; large REWRITE. |
 
 Permissions in play: `INTERNET`, `ACCESS_NETWORK_STATE`, `POST_NOTIFICATIONS`, `VIBRATE`, `WAKE_LOCK`, `SET_ALARM`, `SCHEDULE_EXACT_ALARM`.
@@ -194,7 +196,7 @@ Not a DAO. It is a sync service wearing a DAO's clothes:
 Also imports `android.database.sqlite` and `livedata` — a DAO should know about neither.
 
 ### `GlobalSettings` — 3,541 LOC, **192 static accessors**, 16 nested groups
-Already grouped internally (`Api`, `Display`, `Dashboard`, `Audio`, `Review`, `Keyboard`, `Font`, `Advanced*`, `Tutorials`, …). Decompose along those existing seams into ~16 per-feature settings objects over one multiplatform-settings store, injected — not a global static. This kills the app's second-biggest coupling hub (76 inbound refs) rather than porting a 3.5k-LOC singleton.
+Already grouped internally (`Api`, `Display`, `Dashboard`, `Audio`, `Review`, `Keyboard`, `Font`, `Advanced*`, `Tutorials`, …). Decompose along those existing seams into ~16 per-feature settings objects over one DataStore, injected — not a global static. This kills the app's second-biggest coupling hub (76 inbound refs) rather than porting a 3.5k-LOC singleton.
 
 ### `model/Session` — 1,616 LOC, 53 methods, singleton
 The review/lesson engine, but it also reaches into UI:
@@ -237,7 +239,7 @@ So its 129 dependents don't all need a replacement — most resolve to stdlib or
 2. **Break the god-objects:** dependency-inject `WkApplication`/`GlobalSettings`/`ObjectSupport` so shared code stops reaching for a static `Context`.
 3. **PORT the pure core, DECOMPOSE the god-classes (§7):** small single-purpose types (`enums`, `api`, DTOs, domain `util`) PORT straight to `commonMain`. The four god-classes (`Subject`, `SubjectSyncDao`, `GlobalSettings`, `Session`) get split — extract their pure domain/value objects into tested `commonMain` code, leave thin persistence types behind, and drop UI reach-through. Do **not** port them whole.
 4. **REWRITE subsystems behind stable facades:** async (coroutines), JSON (kotlinx — the riskiest swap now), network (Ktor incl. the scraping login). DB is a **PORT** to Room KMP, not a rewrite — schedule it as a low-risk item, no migration reproduction.
-5. **DELETE + rebuild UI last:** activities/fragments/views/proxy/adapters → Compose Multiplatform. Keep Android-only surfaces (widget, alarms, WorkManager) on the Android target via `expect/actual`.
+5. **DELETE + rebuild UI last:** activities/fragments/views/proxy/adapters → Compose Multiplatform. Keep Android-only surfaces (widget, alarms, WorkManager) in `androidMain`, behind `commonMain` interfaces.
 
 ---
 
