@@ -19,8 +19,6 @@ A Compose Multiplatform (CMP) app, migrated incrementally from the legacy Java a
 
 `commonMain` cannot see Android or `androidMain`, so shared code stays platform free by construction. Platform features sit behind `commonMain` interfaces (`CrashReporter` → `FirebaseCrashReporter`). `:app` is separate because the AGP 9 KMP library plugin cannot build an app.
 
-Today `:shared` does not exist: there is a near empty JVM module `:core`, and everything else is in `:app`.
-
 Packages: `…/domain`, `…/data`, `…/ui`, `…/platform`, `…/di`, grouped by feature inside each (`…/ui/onboarding/`). `…/domain` never imports `data`, `ui`, Room or Ktor (to be enforced by an architecture test). Screens share one host Activity and nav graph.
 
 ## Stack
@@ -38,8 +36,6 @@ Packages: `…/domain`, `…/data`, `…/ui`, `…/platform`, `…/di`, grouped 
 | Strings | Typed Kotlin objects | `strings.xml` |
 | Fonts | CMP resources | `res/font` |
 | Telemetry | Firebase Crashlytics and Analytics in `androidMain` (#109) | |
-
-Not used: Koin, SQLDelight, Retrofit, Moshi, RxJava, image libraries. Metro is a compiler plugin, so Kotlin upgrades may wait for a Metro release.
 
 ## Layer roles
 
