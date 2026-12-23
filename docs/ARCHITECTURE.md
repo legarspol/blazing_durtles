@@ -19,7 +19,20 @@ A Compose Multiplatform (CMP) app, migrated incrementally from the legacy Java a
 
 `commonMain` cannot see Android or `androidMain`, so shared code stays platform free by construction. Platform features sit behind `commonMain` interfaces (`CrashReporter` → `FirebaseCrashReporter`). `:app` is separate because the AGP 9 KMP library plugin cannot build an app.
 
-Packages: `…/domain`, `…/data`, `…/ui`, `…/platform`, `…/di`, grouped by feature inside each (`…/ui/onboarding/`). `…/domain` never imports `data`, `ui`, Room or Ktor. Screens share one host Activity and nav graph.
+Code is sliced by feature first, then by layer:
+
+```
+com/smouldering_durtles/wk/
+  review/        domain/  data/  ui/
+  onboarding/    domain/  data/  ui/
+  common/        database, API client, theme, shared UI pieces
+  platform/      widget, notifications, WorkManager
+  di/            Metro graph
+```
+
+1. A feature's `domain` never imports `data`, `ui`, Room or Ktor, so business logic is testable without a database, network or emulator.
+2. Features use each other only through their `domain` types.
+3. One host Activity holds a nav graph; screens are destinations, not Activities.
 
 ## Stack
 
