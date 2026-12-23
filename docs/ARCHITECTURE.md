@@ -66,10 +66,6 @@ com/smouldering_durtles/wk/
 
 No use case classes unless an operation really orchestrates several repositories. Domain interfaces only when domain reads them, shaped by the caller.
 
-## Room schema
-
-`AppDatabase` uses `fallbackToDestructiveMigration()`, so a schema bump wipes local only data (stars, search presets). That is why bumps must be deliberate and bundled.
-
 ## Background work
 
 1. Initial sync: foreground WorkManager worker with progress notification.
