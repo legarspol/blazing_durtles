@@ -5,7 +5,7 @@ Rules for agents:
 1. Work only on the first milestone that is not done.
 2. Plan at most 3 issues ahead. Never plan a whole milestone.
 3. A milestone is done only when its check script passes, not when it feels finished.
-4. Only Pol edits this file's milestone list.
+4. Only the maintainer edits this file's milestone list.
 
 Already done: Kotlin, KSP, Hilt, Compose, coroutines, Crashlytics and Analytics in use; Ktor and DataStore added but barely used; dead code, Room migrations and Glide removed; Room in Kotlin (schema v70); onboarding in Android Compose.
 
@@ -20,7 +20,7 @@ Done when `scripts/check.sh safety` passes, which means:
 5. Screenshot tests for every current screen except the dashboard.
 6. CI runs all of the above on every PR.
 
-Needs from Pol: one recording session, requested through a `needs-input` issue once the recording tool exists.
+Needs from the maintainer: one recording session, requested through an issue once the recording tool exists.
 
 First issue: create `scripts/check.sh` with the `safety` check, failing for now.
 
