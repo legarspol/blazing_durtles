@@ -11,9 +11,10 @@ WaniKani client, migrating from legacy Java Android to a Compose Multiplatform a
 5. **Crash fast.** Never swallow exceptions; never port `ObjectSupport.safe()`.
 6. **Coroutines** come from injected scopes and dispatchers, never `GlobalScope`, `runBlocking` or `Dispatchers.*`.
 7. **Strings** live in typed Kotlin objects. **Versions** live only in `gradle/libs.versions.toml`.
-8. **Risky paths:** answer grading (`FuzzyMatching`) and SRS (`SrsSystem`) need before and after parity tests whenever touched.
-9. **Hands off:** `.github/`, lint and Detekt config, `scripts/check.sh` (after the issue that creates it) and the milestone list in `ROADMAP.md`. If one of them blocks you, say so in the issue.
-10. **Room schema** changes in `app/schemas/` must be deliberate and explained in the PR: a bump wipes users' local only data.
+8. **Risky paths:** answer grading (`FuzzyMatching`), scheduling (`SrsSystem`, `TimeLine`) and `Session` fail silently, so they need before and after parity tests whenever touched.
+9. **Port by responsibility,** not 1:1: split a legacy class into its pieces, one issue each. Don't copy Java interop shims (`@JvmField`, `@get:JvmName`); delete them with their last Java caller.
+10. **Hands off:** `.github/`, lint and Detekt config, `scripts/check.sh` (after the issue that creates it) and the milestone list in `ROADMAP.md`. If one of them blocks you, say so in the issue.
+11. **Room schema** changes in `app/schemas/` must be deliberate and explained in the PR: a bump wipes users' local only data.
 
 ## Done means
 
