@@ -57,7 +57,7 @@ com/smouldering_durtles/wk/
 
 | Role | Package | Is |
 |---|---|---|
-| DAO | `data` | One table's SQL, nothing else |
+| DAO | `data` | Room queries only: no mapping, logic or network |
 | Repository | `data` | Hides Room, Ktor and DataStore; one per aggregate |
 | `*Settings` | `data` | One feature's slice of `GlobalSettings`, over DataStore |
 | Domain class | `domain` | Pure logic and models, no I/O; the default home for logic |
