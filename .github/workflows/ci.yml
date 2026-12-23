@@ -1,7 +1,8 @@
 name: CI
 
 # Builds and tests every pull request against main, and every push to main.
-# Issue #72.
+# Issue #72. Deliberately separate from migration-bot.yml, which is cron-driven
+# and runs the coder -> reviewer -> fix pipeline; the two share nothing.
 
 on:
   pull_request:
