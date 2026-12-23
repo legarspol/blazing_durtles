@@ -74,7 +74,7 @@ shared code, so KEEP means "keep on the Android target"):
 | Reactive state | `LiveData` (androidx) | 42 files reference | `StateFlow` / `SharedFlow` | **Medium** | 26 `livedata/*` holders + observers across UI. |
 | Images | Glide 4.12 + glide-transformations | `SubjectCardBinder` (1) | Coil 3 (KMP) | **Easy** | Single binding site. |
 | Settings | SharedPreferences + androidx.preference | `GlobalSettings` + `components` | multiplatform-settings or DataStore | **Medium** | The values PORT; `androidx.preference` UI is DELETE. |
-| Encrypted settings | androidx.security-crypto (`EncryptedPreferenceDataStore`) | `components` | **Drop — plain app-sandboxed storage** | **Easy** | See §7. androidx.security-crypto is itself deprecated; the WaniKani token doesn't warrant per-platform secure storage. Removes an `expect/actual` surface. |
+| Encrypted settings | androidx.security-crypto (`EncryptedPreferenceDataStore`) | `components` | Kept for now (see §8 and #62) | | androidx.security-crypto is deprecated; revisit when a maintained alternative exists. |
 | HTML parsing | jsoup 1.16.1 | `WebClient`, tag handler | Ktoml/Ksoup (Kotlin fork) | **Medium** | Tied to the scraping login flow. |
 | Animation | Lottie 5.0.3 | UI only | Compose Lottie (`compottie`) | **Easy** | UI-layer, deferred with UI rewrite. |
 | Color picker | Pikolo 2.0.2 | UI only | Compose equivalent | **Easy** | DELETE with UI. |
@@ -241,13 +241,6 @@ So its 129 dependents don't all need a replacement — most resolve to stdlib or
 
 ---
 
-## 8. Open question resolved: API token storage
+## 8. API token storage
 
-**Do we need to store the WaniKani API token securely? — Recommendation: no.**
-
-- The token is a **personal, user-revocable** WaniKani API key. It grants read + limited write (submitting reviews/study materials) to *that user's own* account — no payment data, no third-party access, no account-takeover of anything but their WaniKani study data, and the user can regenerate it on wanikani.com at any time.
-- On both Android and iOS, app-private storage is already OS-sandboxed. Encryption (Keystore/Keychain) only adds protection against physical extraction from a rooted/jailbroken device or a device backup — a low-value target for a revocable study-app token.
-- The current mechanism, **androidx.security-crypto, is itself deprecated** (no longer recommended by Google), so keeping it is not even the safe status-quo choice.
-- Dropping it removes an `expect/actual` secure-storage surface and simplifies the KMP settings layer.
-
-**Decision:** store the token in plain app-sandboxed settings (DataStore / multiplatform-settings), same store as other preferences. If a future threat model changes (e.g. shared-device kiosk use), revisit with a per-platform Keychain/Keystore `expect/actual` — but do not build it speculatively.
+Superseded by the decision on #62: the token stays encrypted in `EncryptedSharedPreferences`, because DataStore has no encrypted variant and there is nothing better to move it to yet. The earlier recommendation here (plain storage) was not adopted.
