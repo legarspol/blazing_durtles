@@ -158,7 +158,7 @@ jobs:
       # steps.verdict1. After a fix cycle, review.md has been overwritten by the
       # second review, so the file is always the freshest verdict while verdict1
       # is stale. Do not "simplify" this to use verdict1.
-      - name: Open PR and assign Pol
+      - name: Open PR and assign maintainer
         if: steps.branch.outputs.exists == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
