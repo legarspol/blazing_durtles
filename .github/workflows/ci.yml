@@ -52,7 +52,7 @@ jobs:
 
       # Room exports its schema during KSP. If the export differs from what is committed,
       # an entity changed without its schema being regenerated and committed alongside it
-      # -- a release blocker per CLAUDE.md, and nothing else in the process catches it.
+      # and nothing else in the process catches it.
       #
       # Two things this check needs that are easy to get wrong, both verified locally:
       #
@@ -72,7 +72,7 @@ jobs:
             echo "::error::Room schema drift. The generated schema does not match what is committed."
             echo "$drift"
             echo
-            echo "Regenerate and commit app/schemas/, and update the schema baseline in CLAUDE.md."
+            echo "Regenerate and commit app/schemas/."
             git diff -- app/schemas/
             exit 1
           fi
