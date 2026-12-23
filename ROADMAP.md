@@ -3,7 +3,7 @@
 Rules for agents:
 
 1. Work only on the first milestone that is not done.
-2. Plan at most 3 issues ahead. Never plan a whole milestone.
+2. Plan one issue at a time.
 3. A milestone is done only when its check script passes, not when it feels finished.
 4. Only the maintainer edits this file's milestone list.
 
