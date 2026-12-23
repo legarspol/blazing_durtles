@@ -1,6 +1,6 @@
 # Architecture
 
-Decisions and their reasons. Rules are in `CLAUDE.md`, order of work in `ROADMAP.md`, the legacy code map in `docs/AUDIT.md`.
+Decisions and their reasons. Rules are in `AGENTS.md`, order of work in `ROADMAP.md`, the legacy code map in `docs/AUDIT.md`.
 
 ## Goal
 
