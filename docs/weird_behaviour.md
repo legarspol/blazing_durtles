@@ -72,6 +72,30 @@ Oddities found while testing or migrating legacy code. They are kept as is until
 - **Impact:** users who chose this priority under the advanced settings.
 - **Test:** `SessionSettingsCharacterizationTest.kanaVocabularyCountsAsRadicalOrKanjiForTheCurrentLevelPriority`.
 
+### 10. The shortcut for having no selection rules never runs
+
+- **Where:** `SubjectSelectionRules.isEmpty()`, used by `Session.trimSelection()`.
+- **Expected:** without any rule, `isEmpty()` is true and the first items are kept as they are.
+- **Actual:** it compares with -1, but the constructor has already replaced every -1 with 0 or the largest integer. It is always false, so the rules are applied with no limits.
+- **Impact:** none. The same items are kept.
+- **Test:** `SessionSettingsCharacterizationTest.withoutAdvancedSettingsTheFirstItemsAreKeptAndSelectionRulesAreIgnored` covers the outcome.
+
+### 11. The kana vocabulary minimum for lessons is never applied
+
+- **Where:** `GlobalSettings.AdvancedLesson.getSubjectsKanaVocabularyMin()`.
+- **Expected:** it reads the setting that the settings screen writes, `lesson_subjects_kana_vocabulary_min`.
+- **Actual:** it reads `lesson_subjects_Kana_vocabulary_min`, with a capital K, which nothing writes. The minimum is always "not set".
+- **Impact:** users who set a minimum for "Kana Vocabulary" in the advanced lesson settings.
+- **Test:** none yet.
+
+### 12. A lesson quiz can go back to the presentation after a restart
+
+- **Where:** `Session.load()`, which uses `getNumStartedItems()`.
+- **Expected:** a quiz with a finished item is restored as a quiz.
+- **Actual:** only unfinished items count as started. If the app is killed when some items are finished and no other has an answer yet, the session is restored in the presentation. The finished items stay finished.
+- **Impact:** users whose app is killed between two items of a lesson quiz: they have to start the quiz again.
+- **Test:** `SessionLoadCharacterizationTest.aLessonQuizIsRestoredInThePresentationWhenNoUnfinishedItemIsStarted`.
+
 ## API
 
 ### 9. A malformed timestamp reads as "never happened"
