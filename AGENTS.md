@@ -2,6 +2,17 @@
 
 WaniKani client, migrating from legacy Java Android to a Compose Multiplatform app. Read `ROADMAP.md` for what to work on and `docs/ARCHITECTURE.md` for the decisions.
 
+## Where to fix a problem
+
+Prefer the highest level that works (Lauren Tan's inverse pyramid):
+
+1. **Code:** types and boundaries that make the mistake impossible.
+2. **Automated checks:** compiler, lint, tests, CI.
+3. **Prose:** rules here, only for what needs judgment.
+4. **Human review:** last resort, for design and risky paths.
+
+When an agent repeats a mistake, propose a fix at level 1 or 2 before adding a rule.
+
 ## Rules
 
 1. **Small PRs.** Change only what the issue needs: no drive by fixes, renames or reformatting. If the work grows past a reviewable size, stop, open smaller issues, and list them on the original.
