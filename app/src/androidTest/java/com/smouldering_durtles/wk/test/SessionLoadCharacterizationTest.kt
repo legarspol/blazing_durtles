@@ -139,6 +139,47 @@ class SessionLoadCharacterizationTest : SessionTestBase() {
         assertTrue(loadInNewProcess().isActive)
     }
 
+    /** Finish the first of two items, and make the second one current without answering it. */
+    private fun finishFirstItem() {
+        repeat(2) { answerAndAdvance(correct = true) }
+        session.chooseQuestion()
+        assertEquals(ids[1], session.currentItem?.id)
+        waitUntil("the first item is saved as pending") { db.sessionItemDao().getById(ids[0])?.isPending() == true }
+    }
+
+    /** Different levels, so that sorting by level puts the first item in front. */
+    private val subjectsByLevel get() = ids.mapIndexed { i, id -> kanji(id) { level = i + 1 } }
+
+    @Test
+    fun aReviewIsRestoredAtTheItemAfterAFinishedOne() {
+        setAdvancedPref("review_order", "LEVEL")
+        session.startNewReviewSession(subjectsByLevel)
+        finishFirstItem()
+
+        val restored = loadInNewProcess()
+
+        assertTrue(restored.isActive)
+        assertEquals(1, restored.numPendingItems)
+        assertEquals(ids[1], restored.currentItem?.id)
+        assertEquals(session.currentQuestion?.type, restored.currentQuestion?.type)
+    }
+
+    @Test
+    fun aLessonQuizIsRestoredInThePresentationWhenNoUnfinishedItemIsStarted() {
+        session.startNewLessonSession(subjectsByLevel)
+        session.chooseQuestion()
+        session.startQuiz()
+        finishFirstItem()
+        assertTrue(session.isActive)
+
+        val restored = loadInNewProcess()
+
+        assertFalse(restored.isActive)
+        assertFalse(restored.isInactive)
+        assertEquals(1, restored.numPendingItems)
+        assertEquals(ids[1], restored.currentItem?.id)
+    }
+
     @Test
     fun itemsThatAreGoneOrNoLongerEligibleAreLeftOut() {
         session.startNewReviewSession(subjects + kanji(990_003))

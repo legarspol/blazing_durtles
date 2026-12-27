@@ -253,6 +253,24 @@ class SessionSettingsCharacterizationTest : SessionTestBase() {
         }
     }
 
+    @Test
+    fun withoutAdvancedSettingsTheFirstItemsAreKeptAndSelectionRulesAreIgnored() {
+        val radicals = (1L..4L).map { radical(it) }
+        val kanji = (11L..14L).map { kanji(it) }
+        for ((type, start) in starters) {
+            setPref("max_${type}_session_size", "3")
+            setPref("${type}_subjects_radical_max", 0)
+
+            start(kanji + radicals)
+
+            assertEquals(type, 3, session.items.size)
+            if (type == "lesson") {
+                // Lessons go by level, then type. The others are shuffled, so any three items are right.
+                assertTrue("only radicals", session.items.all { it.subject!!.getType().isRadical })
+            }
+        }
+    }
+
     /** Select 4 of 12 items, by level: 3 radicals and 3 kanji of level 1, then the same of level 2. */
     private fun selectWithRule(rule: String, value: Int): List<Subject> {
         setAdvancedPref("review_order", "LEVEL_THEN_TYPE")
