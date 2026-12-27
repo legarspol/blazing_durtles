@@ -71,3 +71,13 @@ Oddities found while testing or migrating legacy code. They are kept as is until
 - **Actual:** the check is "not vocabulary", and `isVocabulary()` is false for kana vocabulary, so that goes first too.
 - **Impact:** users who chose this priority under the advanced settings.
 - **Test:** `SessionSettingsCharacterizationTest.kanaVocabularyCountsAsRadicalOrKanjiForTheCurrentLevelPriority`.
+
+## API
+
+### 9. A malformed timestamp reads as "never happened"
+
+- **Where:** `TextUtil.parseTimestampFromApi()`, used by `WaniKaniApiDateDeserializer`.
+- **Expected:** a timestamp that cannot be parsed is an error, and the entity is not saved.
+- **Actual:** `safe()` logs the exception and returns 0, the same value as a missing timestamp. An unreadable `burned_at` becomes "not burned".
+- **Impact:** none known. It needs a malformed timestamp from the API.
+- **Test:** none yet. The error path reaches `android.util.Log`, which is not mocked in JVM tests.
