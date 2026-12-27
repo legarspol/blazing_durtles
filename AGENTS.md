@@ -16,6 +16,7 @@ WaniKani client, migrating from legacy Java Android to a Compose Multiplatform a
 10. **Hands off:** `.github/`, lint and Detekt config, `scripts/check.sh` (after the issue that creates it) and the milestone list in `ROADMAP.md`. If one of them blocks you, say so in the issue.
 11. **Room schema** changes in `app/schemas/` are explained in the PR.
 12. **Comments:** when porting, carry over comments that explain why or document WaniKani API behaviour. Don't add comments that restate the code.
+13. **Weird behaviour:** when you find some while writing tests on legacy code or migrating code as is, don't fix it. Add it to `docs/weird_behaviour.md`: where it is, what you would expect the code to do, and what it actually does.
 
 ## Done means
 
